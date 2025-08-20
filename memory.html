@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    body { 
+        text-align: center;
+        font-family: 'Comic Sans MS', cursive; 
+        background: #fff3f8; 
+    }
+    h1 { 
+        color: #ff4d6d; 
+        margin: 20px 0; 
+    }
+    .memory-grid { 
+        display: flex;
+        flex-wrap: wrap; 
+        justify-content: center;
+        gap: 15px;
+        max-width:600px; 
+        margin: auto;
+    }
+    .card { 
+        width: 100px; 
+        height: 100px;
+        background-color: #ffe4e1; 
+        border-radius: 15px; 
+        cursor: pointer; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        font-size: 40px; 
+        transition: transform 0.3s; 
+    }
+    .card.flipped { 
+        background-color: #ff4d6d; 
+        color: #fff; 
+        transform: rotateY(180deg); 
+    }
+    .btn { 
+         margin: 20px; 
+        padding: 10px 20px; 
+        background: #ff4d6d; 
+        color: white; 
+        border-radius: 25px; 
+        text-decoration: none;
+    }
+    </style>
+</head>
+<body>
+    <h1>Memory Game</h1>
+    <div class="memory-grid"></div>
+    <a href="index.html" class="btn">Back to Home</a>
+
+    <script>
+        const cardsArray = ['🐶','🐱','🐰','🦊','🐸','🐵'];
+        let cards = [...cardsArray, ...cardsArray];
+        let memoryGrid = document.querySelector('.memory-grid');
+        let flipped = [];
+        let matched = [];
+
+        cards.sort(() => 0.5 - Math.random());
+
+        cards.forEach((emoji) => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.textContent = '';
+            card.dataset.emoji = emoji;
+            memoryGrid.appendChild(card);
+        });
+
+        memoryGrid.addEventListener('click', function(e) {
+            const clicked = e.target;
+            if(clicked.classList.contains('card') && !flipped.includes(clicked) && !matched.includes(clicked)) {
+                clicked.textContent = clicked.dataset.emoji;
+                clicked.classList.add('flipped');
+                flipped.push(clicked);
+
+                if(flipped.length === 2) {
+                    if(flipped[0].dataset.emoji === flipped[1].dataset.emoji) {
+                        matched.push(...flipped);
+                        flipped = [];
+                        if(matched.length === cards.length) {
+                            setTimeout(() => alert("🎉 You matched all cards!"), 200);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flipped.forEach(card => {
+                                card.textContent = '';
+                                card.classList.remove('flipped');
+                            });
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

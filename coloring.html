@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coloring Pad</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    body { 
+        text-align: center; 
+        font-family: 'Comic Sans MS', cursive; 
+        background: #fff3f8; 
+    }
+    h1 { 
+        color: #ff4d6d; 
+        margin: 20px 0; 
+    }
+
+    canvas { 
+        border: 2px solid #ff4d6d; 
+        border-radius: 15px; 
+        background: #fff;
+    }
+    .colors { 
+        margin: 15px; 
+   }
+    .color-btn { 
+        width: 30px; 
+        height: 30px; 
+        border-radius: 50%; 
+        display: inline-block; 
+        margin: 0 5px; 
+        cursor: pointer; 
+        border: 2px solid #333; 
+    }
+    
+    .btn { 
+        margin-top: 15px; 
+        padding: 10px 20px; 
+        background: #ff4d6d; 
+        color: white; 
+        border-radius: 25px; 
+        text-decoration: none; 
+    }
+    </style>
+</head>
+<body>
+    <h1>Coloring Pad</h1>
+    <div class="colors">
+        <div class="color-btn" style="background:red;"></div>
+        <div class="color-btn" style="background:blue;"></div>
+        <div class="color-btn" style="background:green;"></div>
+        <div class="color-btn" style="background:yellow;"></div>
+        <div class="color-btn" style="background:pink;"></div>
+    </div>
+    <canvas id="canvas" width="500" height="400"></canvas>
+    <br>
+    <a href="index.html" class="btn">Back to Home</a>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let painting = false;
+        let color = 'red';
+
+        canvas.addEventListener('mousedown', () => painting = true);
+        canvas.addEventListener('mouseup', () => painting = false);
+        canvas.addEventListener('mousemove', draw);
+
+        function draw(e) {
+            if(!painting) return;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(e.offsetX, e.offsetY, 8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                color = btn.style.background;
+            });
+        });
+    </script>
+</body>
+</html>
